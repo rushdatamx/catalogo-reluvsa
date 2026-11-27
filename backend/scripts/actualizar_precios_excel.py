@@ -505,7 +505,10 @@ def actualizar_precios(db_path: str = None, excel_path: str = None):
 
     # Leer Excel
     print(f"\nLeyendo Excel: {excel_path}")
-    wb = openpyxl.load_workbook(excel_path, read_only=True)
+    # data_only=True: desde Nov 2026 las columnas de inventario vienen como
+    # fórmulas (VLOOKUP a un libro externo). Sin esto openpyxl devuelve el texto
+    # de la fórmula y todo el inventario quedaría en 0. Se usa el valor en caché.
+    wb = openpyxl.load_workbook(excel_path, read_only=True, data_only=True)
     # El nombre de la hoja cambia con cada corte mensual. Preferir el nombre
     # histórico si existe; en caso contrario localizar la hoja cuyo encabezado
     # empieza con "Clave" y contiene las columnas esperadas del catálogo.
